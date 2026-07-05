@@ -1,0 +1,68 @@
+@if (loading()) {
+  <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+} @else if (error()) {
+  <div class="alert error">{{ error() }}</div>
+} @else if (data(); as d) {
+  <section class="am-page">
+    <div class="stat-row">
+      <div class="stat-card accent">
+        <div class="stat-icon"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+        <div><span class="label">Allocated Capital</span><span class="value">{{ formatInr(d.allocatedCapital) }}</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-outlined">show_chart</span></div>
+        <div><span class="label">Portfolio Value</span><span class="value">{{ formatInr(d.currentPortfolioValue) }}</span></div>
+      </div>
+      <div class="stat-card" [class.pos]="d.netProfitLoss >= 0" [class.neg]="d.netProfitLoss < 0">
+        <div class="stat-icon" [class.green]="d.netProfitLoss >= 0" [class.red]="d.netProfitLoss < 0">
+          <span class="material-symbols-outlined">{{ d.netProfitLoss >= 0 ? 'trending_up' : 'trending_down' }}</span>
+        </div>
+        <div>
+          <span class="label">Net P&amp;L</span>
+          <span class="value" [class.green]="d.netProfitLoss >= 0" [class.red]="d.netProfitLoss < 0">
+            {{ d.netProfitLoss >= 0 ? '+' : '' }}{{ formatInr(d.netProfitLoss) }}
+          </span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">task_alt</span></div>
+        <div><span class="label">Mandates</span><span class="value">{{ d.assignedMandates.length }}</span></div>
+      </div>
+    </div>
+
+    <!-- Asset Class Breakup -->
+    @if (d.assetClassBreakup.length > 0) {
+      <div class="section-card">
+        <h4 class="section-title"><span class="material-symbols-outlined">donut_small</span> Asset Class Breakup</h4>
+        <div class="breakup-list">
+          @for (b of d.assetClassBreakup; track b.category) {
+            <div class="breakup-row">
+              <span class="cat-name">{{ b.category.replace('_', ' ') }}</span>
+              <div class="breakup-bar-wrap">
+                <div class="breakup-bar"><div class="breakup-fill" [style.width.%]="b.pct"></div></div>
+                <span class="breakup-pct">{{ b.pct }}%</span>
+              </div>
+              <span class="cat-value">{{ formatInr(b.marketValue) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Mandates -->
+    @if (d.assignedMandates.length > 0) {
+      <div class="section-card">
+        <h4 class="section-title"><span class="material-symbols-outlined">assignment</span> Assigned Mandates</h4>
+        <div class="mandates-list">
+          @for (m of d.assignedMandates; track m.id) {
+            <div class="mandate-row">
+              <span class="cat-tag">{{ m.category.replace('_', ' ') }}</span>
+              <span class="mandate-amount">{{ formatInr(m.amount) }}</span>
+              <span class="status-badge active">{{ m.status }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </section>
+}

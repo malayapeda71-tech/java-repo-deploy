@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "name": "app",
+      "type": "com.retirementtrust.config.AppProperties",
+      "description": "Application custom configuration properties."
+    },
+    {
+      "name": "app.jwt",
+      "type": "com.retirementtrust.config.AppProperties$Jwt",
+      "sourceType": "com.retirementtrust.config.AppProperties"
+    },
+    {
+      "name": "app.seed",
+      "type": "com.retirementtrust.config.AppProperties$Seed",
+      "sourceType": "com.retirementtrust.config.AppProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Base64-encoded JWT secret key (256-bit or longer recommended for production).",
+      "sourceType": "com.retirementtrust.config.AppProperties$Jwt"
+    },
+    {
+      "name": "app.jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "JWT token expiration time in milliseconds (e.g., 86400000 for 24 hours).",
+      "sourceType": "com.retirementtrust.config.AppProperties$Jwt"
+    },
+    {
+      "name": "app.seed.admin-email",
+      "type": "java.lang.String",
+      "description": "Email of the default admin account to seed on first startup.",
+      "sourceType": "com.retirementtrust.config.AppProperties$Seed"
+    },
+    {
+      "name": "app.seed.admin-password",
+      "type": "java.lang.String",
+      "description": "Password of the default admin account to seed on first startup.",
+      "sourceType": "com.retirementtrust.config.AppProperties$Seed"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+:host { display: block; }
+.loading-state { display: flex; align-items: center; gap: 0.75rem; padding: 4rem; justify-content: center; color: var(--rw-muted); }
+.spin { animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+.stat-card {
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); box-shadow: var(--rw-shadow-sm);
+  padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem;
+}
+.stat-card.accent { border-left: 4px solid var(--rw-green); }
+.stat-card.alert-card { border-left: 4px solid #f59e0b; }
+.stat-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--rw-page); border: 1px solid var(--rw-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--rw-muted); flex-shrink: 0;
+}
+.stat-icon.green { background: var(--rw-green-tint); color: var(--rw-green); border-color: transparent; }
+.stat-icon.warn { background: #fff8e1; color: #b45309; border-color: transparent; }
+.stat-body { display: flex; flex-direction: column; gap: 0.15rem; }
+.label { font-size: 0.75rem; font-weight: 600; color: var(--rw-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+.value { font-size: 1.35rem; font-weight: 800; color: var(--rw-heading); }
+
+.quick-links { display: flex; flex-direction: column; gap: 0.75rem; }
+.ql-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); padding: 1.1rem 1.4rem;
+  text-decoration: none; color: var(--rw-heading);
+  font-weight: 600; font-size: 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ql-card:hover { border-color: var(--rw-green); box-shadow: var(--rw-shadow-sm); text-decoration: none; }
+.ql-card .material-symbols-outlined:first-child { color: var(--rw-green); }
+.ql-card > div { flex: 1; display: flex; align-items: center; gap: 0.75rem; }
+.ql-card .arrow { color: var(--rw-muted); font-size: 20px; }
+.ql-card.highlight { border-left: 4px solid #f59e0b; }
+.badge {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: #fff8e1; color: #b45309;
+}

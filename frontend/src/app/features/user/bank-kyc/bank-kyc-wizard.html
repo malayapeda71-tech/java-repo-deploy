@@ -1,0 +1,163 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div class="page-icon"><span class="material-symbols-outlined">account_balance</span></div>
+    <div>
+      <h2>Bank Details &amp; KYC</h2>
+      <p class="muted small">Complete all four steps to verify your account</p>
+    </div>
+    <div class="kyc-badge" [class.pending]="kycStatus() === 'PENDING'"
+         [class.verified]="kycStatus() === 'VERIFIED'"
+         [class.rejected]="kycStatus() === 'REJECTED'">
+      <span class="material-symbols-outlined">
+        {{ kycStatus() === 'VERIFIED' ? 'verified' : kycStatus() === 'PENDING' ? 'hourglass_top' : 'pending_actions' }}
+      </span>
+      {{ kycStatus().replace('_', ' ') }}
+    </div>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper">
+    @for (s of steps; track s.num) {
+      <div class="step" [class.active]="step() === s.num" [class.done]="step() > s.num">
+        <div class="step-circle">
+          @if (step() > s.num) {
+            <span class="material-symbols-outlined">check</span>
+          } @else {
+            {{ s.num }}
+          }
+        </div>
+        <span class="step-label">{{ s.label }}</span>
+      </div>
+      @if (s.num < 4) { <div class="step-line" [class.done]="step() > s.num"></div> }
+    }
+  </div>
+
+  @if (saved()) {
+    <div class="alert success">
+      <span class="material-symbols-outlined">check_circle</span>
+      KYC details submitted successfully. Status is now <strong>PENDING</strong> — our team will verify within 2–3 business days.
+    </div>
+  }
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="next()" class="wizard-card">
+
+    <!-- Step 1: Bank Account -->
+    @if (step() === 1) {
+      <div class="step-content">
+        <h3><span class="material-symbols-outlined">account_balance</span> Link Bank Account</h3>
+        <div class="field-grid">
+          <label class="field">
+            <span>Bank Name</span>
+            <input type="text" formControlName="bankName" placeholder="e.g. State Bank of India" />
+          </label>
+          <label class="field">
+            <span>Account Number</span>
+            <input type="text" formControlName="accountNumber" placeholder="XXXXXXXXXXXXXXXX" />
+          </label>
+          <label class="field">
+            <span>IFSC Code</span>
+            <input type="text" formControlName="ifscCode" placeholder="SBIN0001234" style="text-transform:uppercase" />
+          </label>
+          <label class="field">
+            <span>Account Holder Name</span>
+            <input type="text" formControlName="accountHolderName" placeholder="As per bank records" />
+          </label>
+        </div>
+      </div>
+    }
+
+    <!-- Step 2: Identity Verification -->
+    @if (step() === 2) {
+      <div class="step-content">
+        <h3><span class="material-symbols-outlined">badge</span> Identity Verification</h3>
+        <div class="info-box">
+          <span class="material-symbols-outlined">lock</span>
+          Your Aadhaar and PAN details are encrypted and used only for KYC verification.
+        </div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Aadhaar Number</span>
+            <input type="text" formControlName="aadhaarNo" placeholder="XXXX XXXX XXXX" maxlength="14" />
+          </label>
+          <label class="field">
+            <span>PAN Card Number</span>
+            <input type="text" formControlName="panCard" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase" />
+          </label>
+        </div>
+      </div>
+    }
+
+    <!-- Step 3: Nominee Details -->
+    @if (step() === 3) {
+      <div class="step-content">
+        <h3><span class="material-symbols-outlined">people</span> Nominee Details</h3>
+        <div class="field-grid">
+          <label class="field">
+            <span>Nominee Full Name</span>
+            <input type="text" formControlName="nomineeName" />
+          </label>
+          <label class="field">
+            <span>Relationship</span>
+            <select formControlName="nomineeRelationship">
+              <option value="">Select…</option>
+              <option value="Spouse">Spouse</option>
+              <option value="Child">Child</option>
+              <option value="Parent">Parent</option>
+              <option value="Sibling">Sibling</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Date of Birth</span>
+            <input type="date" formControlName="nomineeDob" />
+          </label>
+        </div>
+      </div>
+    }
+
+    <!-- Step 4: FATCA -->
+    @if (step() === 4) {
+      <div class="step-content">
+        <h3><span class="material-symbols-outlined">policy</span> FATCA &amp; Regulatory Information</h3>
+        <div class="info-box">
+          <span class="material-symbols-outlined">info</span>
+          FATCA (Foreign Account Tax Compliance Act) information is required by law for all investors.
+        </div>
+        <div class="field-grid">
+          <label class="field checkbox-field full">
+            <input type="checkbox" formControlName="usPersonFatca" />
+            <span>I am a US person (citizen, resident, or green card holder)</span>
+          </label>
+          <label class="field">
+            <span>Tax Residency Country</span>
+            <input type="text" formControlName="taxResidencyCountry" />
+          </label>
+          <label class="field">
+            <span>Foreign Tax ID <em>(if applicable)</em></span>
+            <input type="text" formControlName="foreignTaxId" placeholder="Leave blank if not applicable" />
+          </label>
+        </div>
+      </div>
+    }
+
+    <div class="wizard-actions">
+      @if (step() > 1) {
+        <button type="button" class="btn-ghost" (click)="back()">
+          <span class="material-symbols-outlined">arrow_back</span> Back
+        </button>
+      }
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        @if (step() < 4) {
+          Next <span class="material-symbols-outlined">arrow_forward</span>
+        } @else if (saving()) {
+          <span class="material-symbols-outlined spin">autorenew</span> Submitting…
+        } @else {
+          <span class="material-symbols-outlined">check</span> Submit KYC
+        }
+      </button>
+    </div>
+  </form>
+</section>

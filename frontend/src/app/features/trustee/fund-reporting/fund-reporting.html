@@ -1,0 +1,68 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h2>Fund Reporting</h2>
+      <p class="muted small">Publish monthly fund reports to update all portfolio figures</p>
+    </div>
+    <button class="btn-primary" (click)="showForm.set(!showForm())">
+      <span class="material-symbols-outlined">{{ showForm() ? 'close' : 'publish' }}</span>
+      {{ showForm() ? 'Cancel' : 'Publish Report' }}
+    </button>
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (showForm()) {
+    <form (ngSubmit)="publish()" class="card form-card">
+      <h4 class="form-title"><span class="material-symbols-outlined">summarize</span> Publish Monthly Report</h4>
+      <div class="field-grid">
+        <label class="field">
+          <span>Reporting Period (YYYY-MM)</span>
+          <input type="month" [(ngModel)]="period" name="period" placeholder="e.g. 2026-07" />
+        </label>
+      </div>
+      <div class="info-note">
+        <span class="material-symbols-outlined">info</span>
+        All figures (pool, allocations, portfolio value, liabilities, reserve) are computed live from the database at publish time.
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" [disabled]="publishing()">
+          @if (publishing()) { <span class="material-symbols-outlined spin">autorenew</span> Publishing… }
+          @else { <span class="material-symbols-outlined">publish</span> Publish }
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading reports…</div>
+  } @else if (reports().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">summarize</span></div>
+      <h4>No fund reports published yet</h4>
+    </div>
+  } @else {
+    <div class="reports-list">
+      @for (r of reports(); track r.id) {
+        <div class="report-card">
+          <div class="report-period">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <div>
+              <span class="period-label">{{ r.period }}</span>
+              <span class="published-at">Published {{ r.publishedAt | date:'dd MMM yyyy' }}</span>
+            </div>
+          </div>
+          <div class="report-stats">
+            <div class="rs"><span>Total Pool</span><strong>{{ formatInr(r.totalPool) }}</strong></div>
+            <div class="rs"><span>Allocated</span><strong>{{ formatInr(r.allocatedAmount) }}</strong></div>
+            <div class="rs"><span>Unallocated</span><strong>{{ formatInr(r.unallocatedAmount) }}</strong></div>
+            <div class="rs"><span>Portfolio Value</span><strong>{{ formatInr(r.currentPortfolioValue) }}</strong></div>
+            <div class="rs"><span>Liabilities</span><strong class="red">{{ formatInr(r.trustLiabilities) }}</strong></div>
+            <div class="rs"><span>Reserve</span><strong [class.green]="r.reserve >= 0" [class.red]="r.reserve < 0">{{ formatInr(r.reserve) }}</strong></div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,91 @@
+:host { display: block; }
+.page-header { margin-bottom: 1.25rem; }
+.page-header h2 { margin: 0; }
+
+.loading-state {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 4rem; justify-content: center; color: var(--rw-muted);
+}
+.spin { animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.summary-strip {
+  display: flex; gap: 0; margin-bottom: 1.75rem;
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); overflow: hidden; box-shadow: var(--rw-shadow-sm);
+}
+.ss-item {
+  flex: 1; padding: 1.25rem 1.5rem;
+  display: flex; flex-direction: column; gap: 0.3rem;
+  border-right: 1px solid var(--rw-border);
+}
+.ss-item:last-child { border-right: none; }
+.ss-label { font-size: 0.75rem; font-weight: 600; color: var(--rw-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+.ss-value { font-size: 1.4rem; font-weight: 800; color: var(--rw-heading); }
+
+.section-label {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--rw-muted); margin-bottom: 0.75rem;
+}
+.empty-card {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.4rem; background: var(--rw-surface);
+  border: 1px dashed var(--rw-border); border-radius: var(--rw-radius-sm);
+  color: var(--rw-muted); font-size: 0.9rem;
+}
+.empty-card .material-symbols-outlined { color: var(--rw-info); font-size: 20px; }
+.empty-card strong { color: var(--rw-heading); }
+
+.alloc-table {
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); overflow: hidden;
+}
+.at-head, .at-row {
+  display: grid; grid-template-columns: 1.5fr 1.2fr 1.2fr 0.8fr 1fr;
+  gap: 0.5rem; padding: 0.85rem 1.25rem; align-items: center;
+}
+.at-head {
+  background: var(--rw-page); border-bottom: 1px solid var(--rw-border);
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.4px; color: var(--rw-muted);
+}
+.at-row { border-bottom: 1px solid var(--rw-border); font-size: 0.88rem; }
+.at-row:last-child { border-bottom: none; }
+.at-row:hover { background: var(--rw-page); }
+.manager-name { font-weight: 600; color: var(--rw-heading); }
+.cat-badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  background: var(--rw-green-tint); color: var(--rw-green-dark);
+  padding: 0.15rem 0.55rem; border-radius: 999px;
+}
+.amount { font-weight: 700; color: var(--rw-heading); }
+.date { font-size: 0.8rem; color: var(--rw-muted); }
+.green { color: var(--rw-green); font-weight: 700; }
+.red { color: var(--rw-danger); font-weight: 700; }
+.status-badge {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: var(--rw-page); border: 1px solid var(--rw-border); color: var(--rw-muted);
+  display: inline-block;
+}
+.status-badge.active { background: var(--rw-green-tint); color: var(--rw-green); border-color: transparent; }
+
+.manager-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.manager-card {
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); padding: 1.25rem; box-shadow: var(--rw-shadow-sm);
+}
+.mc-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.mc-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--rw-green); color: #fff;
+  font-weight: 800; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mc-name { font-weight: 700; color: var(--rw-heading); }
+.mc-stats { display: flex; gap: 1.5rem; }
+.mc-stat { display: flex; flex-direction: column; gap: 0.15rem; }
+.mc-stat span { font-size: 0.72rem; color: var(--rw-muted); text-transform: uppercase; font-weight: 600; }
+.mc-stat strong { font-size: 0.95rem; font-weight: 700; color: var(--rw-heading); }
+
+@media (max-width: 700px) { .summary-strip { flex-direction: column; } .ss-item { border-right: none; border-bottom: 1px solid var(--rw-border); } }

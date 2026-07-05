@@ -1,0 +1,36 @@
+<section class="page">
+  <div class="welcome">
+    <h2>Welcome back, {{ user?.fullName }}</h2>
+    <p class="role-pill">{{ roleLabel }}</p>
+  </div>
+
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+
+  <div class="cards">
+    <div class="card">
+      <h3>Account</h3>
+      @if (me(); as m) {
+        <ul class="kv">
+          <li><span>Name</span><strong>{{ m.fullName }}</strong></li>
+          <li><span>Email</span><strong>{{ m.email }}</strong></li>
+          <li><span>Role</span><strong>{{ m.role }}</strong></li>
+          <li><span>KYC status</span><strong>{{ m.kycStatus }}</strong></li>
+        </ul>
+      } @else {
+        <p class="muted">Loading profile…</p>
+      }
+    </div>
+
+    <div class="card">
+      <h3>Module status</h3>
+      <p class="muted">Server says:</p>
+      <p class="server-msg">{{ serverMessage() ?? 'Contacting server…' }}</p>
+      <p class="muted small">
+        This confirms your JWT and role-based access are working. Your module's
+        features will appear here as we build the next phases.
+      </p>
+    </div>
+  </div>
+</section>

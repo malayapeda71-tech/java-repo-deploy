@@ -1,0 +1,70 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h2>KYC Approvals</h2>
+      <p class="muted small">Review and verify pending KYC submissions from members</p>
+    </div>
+  </div>
+
+  @if (success()) { <div class="alert success"><span class="material-symbols-outlined">check_circle</span> {{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+  } @else if (queue().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">verified_user</span></div>
+      <h4>No pending KYC submissions</h4>
+      <p>All member KYC requests have been processed.</p>
+    </div>
+  } @else {
+    <div class="kyc-list">
+      @for (k of queue(); track k.id) {
+        <div class="kyc-card">
+          <div class="kyc-top">
+            <div class="kyc-user">
+              <span class="material-symbols-outlined">person</span>
+              <div>
+                <span class="kyc-name">User #{{ k.userId }}</span>
+                <span class="kyc-status-badge pending">PENDING</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kyc-details">
+            <div class="kd-section">
+              <span class="kd-title">Identity</span>
+              <div class="kd-row"><span>Aadhaar</span><strong>{{ mask(k.aadhaarNo, 4) }}</strong></div>
+              <div class="kd-row"><span>PAN</span><strong>{{ mask(k.panCard, 4) }}</strong></div>
+            </div>
+            <div class="kd-section">
+              <span class="kd-title">Bank</span>
+              <div class="kd-row"><span>Bank</span><strong>{{ k.bankName }}</strong></div>
+              <div class="kd-row"><span>Account</span><strong>{{ mask(k.accountNumber, 4) }}</strong></div>
+              <div class="kd-row"><span>IFSC</span><strong>{{ k.ifscCode }}</strong></div>
+            </div>
+            <div class="kd-section">
+              <span class="kd-title">Nominee</span>
+              <div class="kd-row"><span>Name</span><strong>{{ k.nomineeName || '—' }}</strong></div>
+              <div class="kd-row"><span>Relation</span><strong>{{ k.nomineeRelationship || '—' }}</strong></div>
+            </div>
+            <div class="kd-section">
+              <span class="kd-title">FATCA</span>
+              <div class="kd-row"><span>US Person</span><strong>{{ k.usPersonFatca ? 'Yes' : 'No' }}</strong></div>
+              <div class="kd-row"><span>Tax Country</span><strong>{{ k.taxResidencyCountry || '—' }}</strong></div>
+            </div>
+          </div>
+
+          <div class="kyc-actions">
+            <button class="btn-reject" (click)="decide(k.userId, 'REJECTED')">
+              <span class="material-symbols-outlined">close</span> Reject
+            </button>
+            <button class="btn-approve" (click)="decide(k.userId, 'VERIFIED')">
+              <span class="material-symbols-outlined">verified</span> Verify
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,57 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h2>User &amp; Role Management</h2>
+      <p class="muted small">View and manage all registered accounts</p>
+    </div>
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="material-symbols-outlined">search</span>
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name or email…" />
+    </div>
+  </div>
+
+  <!-- Role filter -->
+  <div class="filter-row">
+    @for (r of roleFilters; track r) {
+      <button class="filter-pill" [class.active]="roleFilter() === r" (click)="roleFilter.set(r)">{{ r }}</button>
+    }
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading users…</div>
+  } @else {
+    <div class="users-table">
+      <div class="ut-head">
+        <span>Name</span>
+        <span>Email</span>
+        <span>Role</span>
+        <span>KYC Status</span>
+        <span>Status</span>
+        <span>Action</span>
+      </div>
+      @for (u of filtered(); track u.id) {
+        <div class="ut-row">
+          <span class="user-name">{{ u.fullName }}</span>
+          <span class="user-email">{{ u.email }}</span>
+          <span class="role-badge" [class]="'role-' + u.role.toLowerCase()">{{ u.role.replace('_', ' ') }}</span>
+          <span class="kyc-badge" [class]="kycClass(u.kycStatus)">{{ u.kycStatus.replace('_', ' ') }}</span>
+          <span class="enabled-badge" [class.enabled]="u.enabled" [class.disabled]="!u.enabled">
+            {{ u.enabled ? 'Active' : 'Disabled' }}
+          </span>
+          <button class="toggle-btn" (click)="toggleEnabled(u)"
+                  [class.disable-btn]="u.enabled"
+                  [class.enable-btn]="!u.enabled">
+            {{ u.enabled ? 'Disable' : 'Enable' }}
+          </button>
+        </div>
+      }
+      @if (filtered().length === 0) {
+        <div class="ut-empty">No users match your filter.</div>
+      }
+    </div>
+  }
+</section>

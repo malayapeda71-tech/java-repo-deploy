@@ -1,0 +1,65 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div><h2>Withdrawal Claims Administration</h2>
+    <p class="muted small">Review and approve or reject user withdrawal requests</p></div>
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+  } @else if (claims().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">gavel</span></div>
+      <h4>No pending withdrawal requests</h4>
+    </div>
+  } @else {
+    <div class="claims-list">
+      @for (c of claims(); track c.id) {
+        <div class="claim-card">
+          <div class="claim-top">
+            <div class="claim-user">
+              <span class="material-symbols-outlined">person</span>
+              <div>
+                <span class="goal-name">{{ c.goalName }}</span>
+                <span class="claim-scope">{{ c.scope }} withdrawal</span>
+              </div>
+            </div>
+            @if (c.premature) {
+              <span class="premature-badge">
+                <span class="material-symbols-outlined">warning</span> Premature
+              </span>
+            }
+          </div>
+
+          <div class="claim-stats">
+            <div class="cs-item"><span>Requested</span><strong>{{ formatInr(c.requestedAmount) }}</strong></div>
+            <div class="cs-item"><span>Penalty (2%)</span><strong class="red">{{ formatInr(c.penalty) }}</strong></div>
+            <div class="cs-item"><span>Net Payout</span><strong class="green">{{ formatInr(c.requestedAmount - c.penalty) }}</strong></div>
+            <div class="cs-item"><span>Requested On</span><strong>{{ c.requestedAt | date:'dd MMM yyyy' }}</strong></div>
+          </div>
+
+          @if (decidingId() === c.id) {
+            <div class="note-wrap">
+              <input type="text" [(ngModel)]="noteText" placeholder="Add a note for the user (optional)" />
+              <div class="decide-actions">
+                <button class="btn-reject" (click)="decide(c.id, false)">
+                  <span class="material-symbols-outlined">close</span> Reject
+                </button>
+                <button class="btn-approve" (click)="decide(c.id, true)">
+                  <span class="material-symbols-outlined">check</span> Approve
+                </button>
+                <button class="btn-ghost-sm" (click)="decidingId.set(null)">Cancel</button>
+              </div>
+            </div>
+          } @else {
+            <button class="btn-review" (click)="decidingId.set(c.id); noteText = ''">
+              <span class="material-symbols-outlined">gavel</span> Review Request
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

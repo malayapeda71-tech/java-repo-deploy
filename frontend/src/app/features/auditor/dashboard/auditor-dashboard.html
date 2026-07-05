@@ -1,0 +1,24 @@
+@if (loading()) {
+  <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span></div>
+} @else if (data(); as d) {
+  <section class="audit-page">
+    <div class="stat-grid">
+      <div class="stat-card accent">
+        <div class="stat-icon green"><span class="material-symbols-outlined">fact_check</span></div>
+        <div><span class="label">Total Audited</span><span class="value">{{ d.totalAuditedReports }}</span></div>
+      </div>
+      <div class="stat-card" [class.alert-card]="d.pendingStatements > 0">
+        <div class="stat-icon warn"><span class="material-symbols-outlined">pending_actions</span></div>
+        <div><span class="label">Pending Review</span><span class="value">{{ d.pendingStatements }}</span></div>
+      </div>
+      <div class="stat-card" [class.alert-card]="d.activeFlaggedReports > 0">
+        <div class="stat-icon warn"><span class="material-symbols-outlined">flag</span></div>
+        <div><span class="label">Active Flags</span><span class="value">{{ d.activeFlaggedReports }}</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">sync_problem</span></div>
+        <div><span class="label">Pending Reconciliations</span><span class="value">{{ d.pendingReconciliations }}</span></div>
+      </div>
+    </div>
+  </section>
+}

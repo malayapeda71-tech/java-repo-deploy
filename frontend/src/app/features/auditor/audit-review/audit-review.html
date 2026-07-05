@@ -1,0 +1,82 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div><h2>Audit Review Queue</h2>
+    <p class="muted small">Review asset manager reports — approve or raise a flag</p></div>
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading reports…</div>
+  } @else if (reports().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">task_alt</span></div>
+      <h4>No reports pending review</h4>
+      <p>All submitted reports have been reviewed.</p>
+    </div>
+  } @else {
+    <div class="reports-list">
+      @for (r of reports(); track r.id) {
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-meta">
+              <span class="material-symbols-outlined">summarize</span>
+              <div>
+                <span class="report-period">Period: {{ r.period }}</span>
+                <span class="report-status-badge">{{ r.status }}</span>
+              </div>
+            </div>
+            <span class="submitted">Submitted {{ r.submittedAt | date:'dd MMM yyyy' }}</span>
+          </div>
+
+          <!-- Holdings Summary -->
+          @if (r.holdings && r.holdings.length > 0) {
+            <div class="holdings-mini">
+              <div class="hm-head">
+                <span>Asset</span><span>Category</span><span>Qty</span>
+                <span>Buy</span><span>Current</span><span>P&amp;L</span><span>Action</span>
+              </div>
+              @for (h of r.holdings; track h.id) {
+                <div class="hm-row">
+                  <span>{{ h.assetName }}</span>
+                  <span class="cat-tag">{{ h.category }}</span>
+                  <span>{{ h.quantity }}</span>
+                  <span>{{ formatInr(h.buyPrice) }}</span>
+                  <span>{{ formatInr(h.currentPrice) }}</span>
+                  <span [class.green]="h.profitLoss >= 0" [class.red]="h.profitLoss < 0">
+                    {{ h.profitLoss >= 0 ? '+' : '' }}{{ formatInr(h.profitLoss) }}
+                  </span>
+                  <span class="action-badge" [class.buy]="h.action === 'BUY'" [class.sell]="h.action === 'SELL'">{{ h.action }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Review Panel -->
+          @if (reviewingId() === r.id) {
+            <div class="review-panel">
+              <label class="review-field">
+                <span>Findings / Notes <em>(required if Flagging)</em></span>
+                <textarea rows="3" [(ngModel)]="findings" placeholder="Describe any discrepancies or issues…"></textarea>
+              </label>
+              <div class="review-actions">
+                <button class="btn-flag" (click)="review(r.id, 'FLAGGED')">
+                  <span class="material-symbols-outlined">flag</span> Raise Flag
+                </button>
+                <button class="btn-approve" (click)="review(r.id, 'APPROVED')">
+                  <span class="material-symbols-outlined">check_circle</span> Approve
+                </button>
+                <button class="btn-ghost-sm" (click)="reviewingId.set(null)">Cancel</button>
+              </div>
+            </div>
+          } @else {
+            <button class="btn-review" (click)="reviewingId.set(r.id); findings = ''">
+              <span class="material-symbols-outlined">rate_review</span> Start Review
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

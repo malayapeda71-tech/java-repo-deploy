@@ -1,0 +1,120 @@
+@if (loading()) {
+  <div class="loading-state">
+    <span class="material-symbols-outlined spin">autorenew</span>
+    <p>Loading your dashboard…</p>
+  </div>
+} @else if (error()) {
+  <div class="alert error">{{ error() }}</div>
+} @else if (data(); as d) {
+  <section class="ud-page">
+
+    <!-- ── Top stat row ──────────────────────────────── -->
+    <div class="stat-row">
+      <div class="stat-card primary">
+        <div class="stat-icon"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+        <div class="stat-body">
+          <span class="stat-label">Total Portfolio Value</span>
+          <span class="stat-value">{{ formatInr(d.totalPortfolioValue) }}</span>
+          <span class="stat-sub">All accounts combined</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-outlined">trending_up</span></div>
+        <div class="stat-body">
+          <span class="stat-label">Total Invested</span>
+          <span class="stat-value">{{ formatInr(d.totalPrincipalInvested) }}</span>
+          <span class="stat-sub">Principal deposited</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-outlined">show_chart</span></div>
+        <div class="stat-body">
+          <span class="stat-label">Total Returns</span>
+          <span class="stat-value green">{{ formatInr(d.totalReturns) }}</span>
+          <span class="stat-sub">Guaranteed accrued interest</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">track_changes</span></div>
+        <div class="stat-body">
+          <span class="stat-label">Active Goals</span>
+          <span class="stat-value">{{ d.activeGoals }}</span>
+          <span class="stat-sub">of {{ d.totalGoals }} total goals</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Goal Trackers ─────────────────────────────── -->
+    <div class="section-header">
+      <span class="material-symbols-outlined">gps_fixed</span>
+      <h3>Goal Trackers</h3>
+      <a routerLink="/app/user/goals" class="view-all">View all <span class="material-symbols-outlined">chevron_right</span></a>
+    </div>
+
+    @if (d.goalTrackers.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon"><span class="material-symbols-outlined">savings</span></div>
+        <h4>No goals yet</h4>
+        <p>Create your first investment goal and start building your retirement corpus.</p>
+        <a routerLink="/app/user/goals" class="btn-primary">
+          <span class="material-symbols-outlined">add</span> Create Goal
+        </a>
+      </div>
+    } @else {
+      <div class="goal-grid">
+        @for (g of d.goalTrackers; track g.goalId) {
+          <div class="goal-card">
+            <div class="goal-card-top">
+              <div class="goal-icon-wrap">
+                <span class="material-symbols-outlined">{{ goalIcon(g.name) }}</span>
+              </div>
+              <div class="goal-meta">
+                <span class="goal-name">{{ g.name }}</span>
+                <span class="goal-status" [class.active]="g.status === 'ACTIVE'"
+                      [class.matured]="g.status === 'MATURED'">{{ g.status }}</span>
+              </div>
+              <div class="goal-amounts">
+                <span class="accrued">{{ formatInr(g.accruedValue) }}</span>
+                <span class="target">Target: {{ formatInr(g.targetAmount) }}</span>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="g.progressPct"></div>
+              </div>
+              <div class="progress-labels">
+                <span>{{ g.progressPct | number:'1.1-1' }}% completed</span>
+                <span>{{ g.yearsLeft }} year{{ g.yearsLeft !== 1 ? 's' : '' }} left</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- ── Quick Actions ─────────────────────────────── -->
+    <div class="quick-actions">
+      <a routerLink="/app/user/goals" class="qa-btn">
+        <span class="material-symbols-outlined">add_circle</span>
+        <span>New Goal</span>
+      </a>
+      <a routerLink="/app/user/transactions" class="qa-btn">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span>Transactions</span>
+      </a>
+      <a routerLink="/app/user/withdrawals" class="qa-btn">
+        <span class="material-symbols-outlined">outbox</span>
+        <span>Withdraw</span>
+      </a>
+      <a routerLink="/app/user/retirement-calculator" class="qa-btn">
+        <span class="material-symbols-outlined">calculate</span>
+        <span>Calculator</span>
+      </a>
+    </div>
+
+  </section>
+}

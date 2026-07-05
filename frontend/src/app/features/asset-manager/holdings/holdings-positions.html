@@ -1,0 +1,103 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div><h2>Holdings &amp; Positions</h2>
+    <p class="muted small">Submit your portfolio report with current positions</p></div>
+    <button class="btn-primary" (click)="showForm.set(!showForm())">
+      <span class="material-symbols-outlined">{{ showForm() ? 'close' : 'add' }}</span>
+      {{ showForm() ? 'Cancel' : 'Submit Report' }}
+    </button>
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  @if (showForm()) {
+    <form (ngSubmit)="submitReport()" class="card form-card">
+      <h4 class="form-title"><span class="material-symbols-outlined">candlestick_chart</span> New Portfolio Report</h4>
+      <div class="report-meta">
+        <label class="field">
+          <span>Reporting Period (YYYY-MM)</span>
+          <input type="month" [(ngModel)]="period" name="period" />
+        </label>
+      </div>
+
+      <div class="holdings-section">
+        <div class="holdings-header">
+          <h5>Holdings</h5>
+          <button type="button" class="btn-ghost" (click)="addHolding()">
+            <span class="material-symbols-outlined">add</span> Add Holding
+          </button>
+        </div>
+        @for (h of holdingRows; track $index; let i = $index) {
+          <div class="holding-row-form">
+            <label class="field"><span>Asset Name</span>
+              <input type="text" [(ngModel)]="h.assetName" [name]="'assetName'+i" placeholder="e.g. Reliance Industries" />
+            </label>
+            <label class="field"><span>Category</span>
+              <select [(ngModel)]="h.category" [name]="'cat'+i">
+                @for (c of categories; track c) { <option [value]="c">{{ c.replace('_', ' ') }}</option> }
+              </select>
+            </label>
+            <label class="field"><span>Allocation</span>
+              <select [(ngModel)]="h.allocationId" [name]="'alloc'+i">
+                @for (a of allocations(); track a.id) { <option [value]="a.id">{{ a.category?.replace('_', ' ') }} – {{ formatInr(a.amount) }}</option> }
+              </select>
+            </label>
+            <label class="field"><span>Qty</span>
+              <input type="number" [(ngModel)]="h.quantity" [name]="'qty'+i" min="0" step="any" />
+            </label>
+            <label class="field"><span>Buy Price (₹)</span>
+              <input type="number" [(ngModel)]="h.buyPrice" [name]="'bp'+i" min="0" step="any" />
+            </label>
+            <label class="field"><span>Current Price (₹)</span>
+              <input type="number" [(ngModel)]="h.currentPrice" [name]="'cp'+i" min="0" step="any" />
+            </label>
+            <label class="field"><span>Action</span>
+              <select [(ngModel)]="h.action" [name]="'action'+i">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </label>
+            <button type="button" class="remove-btn" (click)="removeHolding(i)">
+              <span class="material-symbols-outlined">delete</span>
+            </button>
+          </div>
+        }
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="material-symbols-outlined spin">autorenew</span> Submitting… }
+          @else { <span class="material-symbols-outlined">send</span> Submit Report }
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Current Holdings Table -->
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+  } @else if (holdings().length > 0) {
+    <div class="holdings-table">
+      <div class="ht-head">
+        <span>Asset</span><span>Category</span><span>Qty</span>
+        <span>Buy Price</span><span>Curr Price</span>
+        <span>Cost</span><span>Mkt Value</span><span>P&amp;L</span><span>Action</span>
+      </div>
+      @for (h of holdings(); track h.id) {
+        <div class="ht-row">
+          <span class="asset-name">{{ h.assetName }}</span>
+          <span class="cat-badge">{{ h.category }}</span>
+          <span>{{ h.quantity }}</span>
+          <span>{{ formatInr(h.buyPrice) }}</span>
+          <span>{{ formatInr(h.currentPrice) }}</span>
+          <span>{{ formatInr(h.investmentCost) }}</span>
+          <span>{{ formatInr(h.currentMarketValue) }}</span>
+          <span [class.green]="h.profitLoss >= 0" [class.red]="h.profitLoss < 0">
+            {{ h.profitLoss >= 0 ? '+' : '' }}{{ formatInr(h.profitLoss) }}
+          </span>
+          <span class="action-badge" [class.buy]="h.action === 'BUY'" [class.sell]="h.action === 'SELL'">{{ h.action }}</span>
+        </div>
+      }
+    </div>
+  }
+</section>

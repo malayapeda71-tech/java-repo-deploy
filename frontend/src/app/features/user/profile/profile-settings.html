@@ -1,0 +1,94 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div class="page-icon"><span class="material-symbols-outlined">person</span></div>
+    <div>
+      <h2>Profile Settings</h2>
+      <p class="muted small">Update your personal information</p>
+    </div>
+  </div>
+
+  <!-- Read-only identity row from auth -->
+  <div class="card identity-card">
+    <div class="id-row">
+      <div class="avatar-lg">{{ (user()?.fullName ?? 'U').charAt(0).toUpperCase() }}</div>
+      <div>
+        <div class="id-name">{{ user()?.fullName }}</div>
+        <div class="muted small">{{ user()?.email }}</div>
+      </div>
+    </div>
+  </div>
+
+  @if (success()) {
+    <div class="alert success">Profile updated successfully.</div>
+  }
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card form-card">
+    <div class="form-section">
+      <h4 class="section-title">Personal Details</h4>
+      <div class="field-grid">
+        <label class="field">
+          <span>Mobile Number</span>
+          <input type="tel" formControlName="mobile" placeholder="+91 XXXXX XXXXX" />
+        </label>
+        <label class="field">
+          <span>Marital Status</span>
+          <select formControlName="maritalStatus">
+            <option value="">Select…</option>
+            <option value="SINGLE">Single</option>
+            <option value="MARRIED">Married</option>
+            <option value="DIVORCED">Divorced</option>
+            <option value="WIDOWED">Widowed</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Number of Dependents</span>
+          <input type="number" min="0" formControlName="numDependents" />
+        </label>
+        <label class="field">
+          <span>Nationality</span>
+          <input type="text" formControlName="nationality" placeholder="Indian" />
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4 class="section-title">Address</h4>
+      <div class="field-grid">
+        <label class="field full">
+          <span>Address Line 1</span>
+          <input type="text" formControlName="addressLine1" placeholder="Street / Flat / Building" />
+        </label>
+        <label class="field full">
+          <span>Address Line 2 <em>(optional)</em></span>
+          <input type="text" formControlName="addressLine2" placeholder="Landmark, Area" />
+        </label>
+        <label class="field">
+          <span>City</span>
+          <input type="text" formControlName="city" />
+        </label>
+        <label class="field">
+          <span>State</span>
+          <input type="text" formControlName="state" />
+        </label>
+        <label class="field">
+          <span>Country</span>
+          <input type="text" formControlName="country" />
+        </label>
+        <label class="field">
+          <span>Postal Code</span>
+          <input type="text" formControlName="postalCode" />
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        @if (saving()) { <span class="material-symbols-outlined spin">autorenew</span> Saving… }
+        @else { <span class="material-symbols-outlined">save</span> Save Changes }
+      </button>
+    </div>
+  </form>
+</section>

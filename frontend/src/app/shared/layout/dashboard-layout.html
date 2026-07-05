@@ -1,0 +1,87 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="rw-logo">
+        <span class="material-symbols-outlined logo-icon">bar_chart</span>
+        <span><span class="logo-retire">Retire</span><span class="logo-wise">Wise</span></span>
+      </span>
+    </div>
+
+    <nav class="menu">
+      @for (item of menu(); track item.label) {
+        @if (item.ready && item.route) {
+          <a
+            class="menu-item"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }">
+            <span class="material-symbols-outlined">{{ item.icon }}</span>
+            <span class="label">{{ item.label }}</span>
+          </a>
+        } @else {
+          <button class="menu-item" type="button" disabled>
+            <span class="material-symbols-outlined">{{ item.icon }}</span>
+            <span class="label">{{ item.label }}</span>
+            <span class="soon">soon</span>
+          </button>
+        }
+      }
+      <button class="menu-item" type="button" (click)="logout()">
+        <span class="material-symbols-outlined">logout</span>
+        <span class="label">Logout</span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">{{ roleLabel() }} portal</div>
+      <div class="topbar-right">
+        <div class="bell-wrap" (click)="toggleBell($event)">
+          <span class="bell">
+            <span class="material-symbols-outlined">notifications</span>
+            @if (bellItems().length > 0) {
+              <span class="dot">{{ bellItems().length }}</span>
+            }
+          </span>
+
+          @if (bellOpen) {
+            <div class="bell-dropdown" (click)="$event.stopPropagation()">
+              <div class="bell-header">
+                <span>Notifications</span>
+                <button class="bell-close" (click)="closeBell()">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+              </div>
+              @if (bellItems().length === 0) {
+                <div class="bell-empty">
+                  <span class="material-symbols-outlined">check_circle</span>
+                  All caught up!
+                </div>
+              } @else {
+                @for (item of bellItems(); track item.text) {
+                  <a class="bell-item" [routerLink]="item.route" (click)="closeBell()">
+                    <span class="bell-item-icon">
+                      <span class="material-symbols-outlined">{{ item.icon }}</span>
+                    </span>
+                    <span class="bell-item-text">{{ item.text }}</span>
+                    <span class="material-symbols-outlined bell-item-arrow">chevron_right</span>
+                  </a>
+                }
+              }
+            </div>
+          }
+        </div>
+
+        <div class="user-chip">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="user-name">{{ user()?.fullName }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

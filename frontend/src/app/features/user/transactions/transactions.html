@@ -1,0 +1,52 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div class="page-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+    <div>
+      <h2>Transaction Ledger</h2>
+      <p class="muted small">Complete history of all your account movements</p>
+    </div>
+  </div>
+
+  <!-- Filter pills -->
+  <div class="filter-row">
+    @for (f of filters; track f) {
+      <button class="filter-pill" [class.active]="filter() === f" (click)="filter.set(f)">{{ f }}</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading transactions…</div>
+  } @else if (filtered().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+      <h4>No transactions found</h4>
+      <p>Transactions will appear here once you start investing.</p>
+    </div>
+  } @else {
+    <div class="txn-table">
+      <div class="txn-header">
+        <span>Type</span>
+        <span>Reference</span>
+        <span>Goal</span>
+        <span>Amount</span>
+        <span>Balance After</span>
+        <span>Date</span>
+      </div>
+      @for (t of filtered(); track t.id) {
+        <div class="txn-row">
+          <span class="txn-type" [class.credit]="isCredit(t.transactionType)" [class.debit]="!isCredit(t.transactionType)">
+            <span class="type-icon"><span class="material-symbols-outlined">{{ typeIcon(t.transactionType) }}</span></span>
+            {{ t.transactionType.replace('_', ' ') }}
+          </span>
+          <span class="txn-ref">{{ t.reference }}</span>
+          <span class="txn-goal">{{ t.goalName }}</span>
+          <span class="txn-amount" [class.credit]="isCredit(t.transactionType)" [class.debit]="!isCredit(t.transactionType)">
+            {{ isCredit(t.transactionType) ? '+' : '-' }}{{ formatInr(t.amount) }}
+          </span>
+          <span class="txn-balance">{{ formatInr(t.balanceAfter) }}</span>
+          <span class="txn-date">{{ t.createdAt | date:'dd MMM yyyy, HH:mm' }}</span>
+        </div>
+      }
+    </div>
+  }
+</section>

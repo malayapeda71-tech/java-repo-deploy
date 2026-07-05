@@ -1,0 +1,84 @@
+@if (loading()) {
+  <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading dashboard…</div>
+} @else if (error()) {
+  <div class="alert error">{{ error() }}</div>
+} @else if (data(); as d) {
+  <section class="td-page">
+    <div class="stat-grid">
+      <div class="stat-card accent">
+        <div class="stat-icon"><span class="material-symbols-outlined">group</span></div>
+        <div class="stat-body">
+          <span class="label">Total Active Users</span>
+          <span class="value">{{ d.totalActiveUsers }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+        <div class="stat-body">
+          <span class="label">Total Pool</span>
+          <span class="value">{{ formatInr(d.totalPool) }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><span class="material-symbols-outlined">show_chart</span></div>
+        <div class="stat-body">
+          <span class="label">Portfolio Value</span>
+          <span class="value">{{ formatInr(d.currentPortfolioValue) }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">savings</span></div>
+        <div class="stat-body">
+          <span class="label">Unallocated Cash</span>
+          <span class="value">{{ formatInr(d.unallocatedMoney) }}</span>
+        </div>
+      </div>
+      <div class="stat-card" [class.alert-card]="d.pendingContributions > 0">
+        <div class="stat-icon warn"><span class="material-symbols-outlined">pending_actions</span></div>
+        <div class="stat-body">
+          <span class="label">Pending Contributions</span>
+          <span class="value">{{ d.pendingContributions }}</span>
+        </div>
+      </div>
+      <div class="stat-card" [class.alert-card]="d.pendingWithdrawalRequests > 0">
+        <div class="stat-icon warn"><span class="material-symbols-outlined">outbox</span></div>
+        <div class="stat-body">
+          <span class="label">Pending Withdrawals</span>
+          <span class="value">{{ d.pendingWithdrawalRequests }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">manage_accounts</span></div>
+        <div class="stat-body">
+          <span class="label">Asset Managers</span>
+          <span class="value">{{ d.totalAssetManagers }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">fact_check</span></div>
+        <div class="stat-body">
+          <span class="label">Auditors</span>
+          <span class="value">{{ d.totalAuditors }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liabilities vs Liquidity -->
+    <div class="info-row">
+      <div class="info-card">
+        <div class="info-icon"><span class="material-symbols-outlined">balance</span></div>
+        <div class="info-body">
+          <span class="info-label">Trust Liabilities (Total Owed to Users)</span>
+          <span class="info-value red">{{ formatInr(d.trustLiabilities) }}</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon green"><span class="material-symbols-outlined">water_drop</span></div>
+        <div class="info-body">
+          <span class="info-label">Platform Liquidity (Reserve)</span>
+          <span class="info-value green">{{ formatInr(d.platformLiquidity) }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+}

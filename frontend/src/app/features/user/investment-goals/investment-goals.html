@@ -1,0 +1,148 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h2>Investment Goals</h2>
+      <p class="muted small">Grow your wealth at a guaranteed {{ 7 }}–{{ 8 }}% annual return</p>
+    </div>
+    <button class="btn-primary" (click)="showForm.set(!showForm())">
+      <span class="material-symbols-outlined">{{ showForm() ? 'close' : 'add' }}</span>
+      {{ showForm() ? 'Cancel' : 'New Goal' }}
+    </button>
+  </div>
+
+  @if (success()) {
+    <div class="alert success"><span class="material-symbols-outlined">check_circle</span> {{ success() }}</div>
+  }
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+
+  <!-- Create Goal Form -->
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="createGoal()" class="card form-card">
+      <h4 class="form-title"><span class="material-symbols-outlined">savings</span> Create New Goal</h4>
+
+      <div class="field-grid">
+        <label class="field full">
+          <span>Goal Name</span>
+          <input type="text" formControlName="name" placeholder="e.g. Retirement Corpus, Children Education" />
+          @if (form.get('name')?.invalid && form.get('name')?.touched) {
+            <span class="field-error">Goal name is required</span>
+          }
+        </label>
+
+        <label class="field">
+          <span>Target Amount (₹)</span>
+          <input type="number" formControlName="targetAmount" min="1" />
+        </label>
+
+        <label class="field">
+          <span>Promised Rate (7.0 – 8.0 %)</span>
+          <div class="rate-wrap">
+            <input type="number" formControlName="promisedRate" step="0.1" min="7" max="8" />
+            <span class="suffix">% p.a.</span>
+          </div>
+          @if (form.get('promisedRate')?.invalid && form.get('promisedRate')?.touched) {
+            <span class="field-error">Rate must be between 7% and 8%</span>
+          }
+        </label>
+
+        <label class="field">
+          <span>Tenure (Years)</span>
+          <input type="number" formControlName="tenureYears" min="1" />
+        </label>
+
+        <label class="field">
+          <span>Investment Type</span>
+          <select formControlName="goalType">
+            <option value="SIP">SIP (Monthly)</option>
+            <option value="LUMP_SUM">Lump Sum (One-time)</option>
+            <option value="BOTH">Both</option>
+          </select>
+        </label>
+
+        @if (goalType === 'SIP' || goalType === 'BOTH') {
+          <label class="field">
+            <span>Monthly SIP Amount (₹)</span>
+            <input type="number" formControlName="monthlySip" min="0" />
+          </label>
+        }
+
+        @if (goalType === 'LUMP_SUM' || goalType === 'BOTH') {
+          <label class="field">
+            <span>Initial Lump Sum (₹)</span>
+            <input type="number" formControlName="initialLumpSum" min="0" />
+          </label>
+        }
+      </div>
+
+      <div class="lock-in-note">
+        <span class="material-symbols-outlined">lock_clock</span>
+        Minimum lock-in: <strong>12 months</strong>. Premature withdrawal after lock-in incurs a <strong>2% penalty</strong>.
+        Deposits ≥ ₹5,00,000 require trustee approval.
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-ghost" (click)="showForm.set(false)">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="material-symbols-outlined spin">autorenew</span> Creating… }
+          @else { <span class="material-symbols-outlined">check</span> Create Goal }
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Goals List -->
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading goals…</div>
+  } @else if (goals().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">savings</span></div>
+      <h4>No investment goals yet</h4>
+      <p>Start your first goal and watch your money grow at a guaranteed rate.</p>
+    </div>
+  } @else {
+    <div class="goals-list">
+      @for (g of goals(); track g.id) {
+        <div class="goal-row">
+          <div class="goal-left">
+            <div class="goal-icon"><span class="material-symbols-outlined">savings</span></div>
+            <div class="goal-info">
+              <span class="goal-name">{{ g.name }}</span>
+              <span class="goal-type-tag">{{ g.goalType.replace('_', ' ') }}</span>
+              <span class="goal-dates">{{ g.startDate | date:'mediumDate' }} → {{ g.maturityDate | date:'mediumDate' }}</span>
+            </div>
+          </div>
+
+          <div class="goal-middle">
+            <div class="goal-stat">
+              <span class="label">Invested</span>
+              <span class="val">{{ formatInr(g.principalInvested) }}</span>
+            </div>
+            <div class="goal-stat">
+              <span class="label">Accrued Value</span>
+              <span class="val green">{{ formatInr(g.accruedValue) }}</span>
+            </div>
+            <div class="goal-stat">
+              <span class="label">Target</span>
+              <span class="val">{{ formatInr(g.targetAmount) }}</span>
+            </div>
+            <div class="goal-stat">
+              <span class="label">Rate</span>
+              <span class="val">{{ g.promisedRate }}%</span>
+            </div>
+          </div>
+
+          <div class="goal-right">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="g.progressPct"></div>
+            </div>
+            <span class="progress-pct">{{ g.progressPct | number:'1.1-1' }}%</span>
+            <span class="goal-status-badge" [class.active]="g.status === 'ACTIVE'"
+                  [class.matured]="g.status === 'MATURED'">{{ g.status }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

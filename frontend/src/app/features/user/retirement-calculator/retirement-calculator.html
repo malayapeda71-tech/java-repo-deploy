@@ -1,0 +1,98 @@
+<section class="page">
+  <div class="calc-card">
+    <div class="calc-head">
+      <span class="icon-circle">
+        <span class="material-symbols-outlined">calculate</span>
+      </span>
+      <div>
+        <h2>Retirement Calculator</h2>
+        <p class="muted small">Estimate your future wealth. Results update live as you type.</p>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <label class="field">
+        <span class="field-label">Current Age</span>
+        <div class="input-wrap">
+          <input type="number" min="1" [ngModel]="currentAge()" (ngModelChange)="currentAge.set($event)" />
+          <span class="suffix">Years</span>
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Retirement Age</span>
+        <div class="input-wrap">
+          <input type="number" min="1" [ngModel]="retirementAge()" (ngModelChange)="retirementAge.set($event)" />
+          <span class="suffix">Years</span>
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Current Savings / Invested Amount (₹)</span>
+        <div class="input-wrap">
+          <input type="number" min="0" [ngModel]="currentSavings()" (ngModelChange)="currentSavings.set($event)" />
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Monthly Investment (SIP) (₹)</span>
+        <div class="input-wrap">
+          <input type="number" min="0" [ngModel]="monthlySip()" (ngModelChange)="monthlySip.set($event)" />
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Expected Annual Return (%)</span>
+        <div class="input-wrap">
+          <input type="number" min="0" step="0.1" [ngModel]="expectedReturn()" (ngModelChange)="expectedReturn.set($event)" />
+          <span class="suffix">%</span>
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Inflation Rate (%)</span>
+        <div class="input-wrap">
+          <input type="number" min="0" step="0.1" [ngModel]="inflationRate()" (ngModelChange)="inflationRate.set($event)" />
+          <span class="suffix">%</span>
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Investment Horizon</span>
+        <div class="input-wrap readonly">
+          <input type="number" [value]="horizonYears()" readonly />
+          <span class="suffix">Years</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="results">
+      <div class="result-col">
+        <span class="result-label">Invested Amount <span class="material-symbols-outlined info">info</span></span>
+        <span class="result-value">{{ formatInr(result().investedAmount) }}</span>
+      </div>
+      <div class="result-col">
+        <span class="result-label">Est. Returns <span class="material-symbols-outlined info">info</span></span>
+        <span class="result-value">{{ formatInr(result().estReturns) }}</span>
+      </div>
+      <div class="result-col">
+        <span class="result-label">Est. Corpus at Retirement <span class="material-symbols-outlined info">info</span></span>
+        <span class="result-value green">{{ formatInr(result().estCorpus) }}</span>
+      </div>
+    </div>
+
+    <p class="inflation-note">
+      In today's money (after {{ inflationRate() }}% inflation), that corpus is worth about
+      <strong>{{ formatInr(result().inflationAdjustedCorpus) }}</strong>.
+    </p>
+
+    <div class="calc-actions">
+      <button type="button" class="btn-ghost" (click)="reset()">
+        <span class="material-symbols-outlined">restart_alt</span> Reset
+      </button>
+      <button type="button" class="btn-primary">
+        Calculate <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</section>

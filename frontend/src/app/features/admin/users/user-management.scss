@@ -1,0 +1,88 @@
+:host { display: block; }
+.page-wrap { max-width: 1100px; }
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.page-header h2 { margin: 0; }
+
+.search-wrap {
+  display: flex; align-items: center; gap: 0.5rem;
+  border: 1px solid var(--rw-border-strong); border-radius: var(--rw-radius-sm);
+  padding: 0.55rem 0.9rem; background: #fff;
+  min-width: 260px;
+}
+.search-wrap .material-symbols-outlined { color: var(--rw-muted); font-size: 20px; }
+.search-wrap input {
+  border: none; outline: none; font-size: 0.9rem;
+  font-family: inherit; color: var(--rw-text); width: 100%;
+}
+
+.filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.filter-pill {
+  padding: 0.35rem 0.9rem; border-radius: 999px;
+  border: 1px solid var(--rw-border); background: var(--rw-surface);
+  color: var(--rw-muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.filter-pill.active { background: var(--rw-green); color: #fff; border-color: var(--rw-green); }
+
+.alert { padding: 0.8rem 1rem; border-radius: var(--rw-radius-sm); font-size: 0.9rem; margin-bottom: 1rem; }
+.alert.error { background: var(--rw-danger-bg); color: var(--rw-danger); }
+.alert.success { background: var(--rw-green-tint); color: var(--rw-green-dark); }
+
+.loading-state { display: flex; align-items: center; gap: 0.75rem; padding: 3rem; justify-content: center; color: var(--rw-muted); }
+.spin { animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.users-table {
+  background: var(--rw-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); overflow: hidden;
+}
+.ut-head, .ut-row {
+  display: grid; grid-template-columns: 1.4fr 1.8fr 1fr 1fr 0.7fr 0.7fr;
+  gap: 0.5rem; padding: 0.85rem 1.25rem; align-items: center;
+}
+.ut-head {
+  background: var(--rw-page); border-bottom: 1px solid var(--rw-border);
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.4px; color: var(--rw-muted);
+}
+.ut-row { border-bottom: 1px solid var(--rw-border); font-size: 0.88rem; }
+.ut-row:last-child { border-bottom: none; }
+.ut-row:hover { background: var(--rw-page); }
+.ut-empty { padding: 1.5rem; text-align: center; color: var(--rw-muted); }
+.user-name { font-weight: 600; color: var(--rw-heading); }
+.user-email { color: var(--rw-muted); font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; }
+
+.role-badge {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.15rem 0.55rem; border-radius: 999px; display: inline-block;
+  background: var(--rw-page); border: 1px solid var(--rw-border); color: var(--rw-muted);
+}
+.role-user { background: #eff6ff; color: #1d4ed8; border-color: transparent; }
+.role-trustee { background: var(--rw-green-tint); color: var(--rw-green-dark); border-color: transparent; }
+.role-asset_manager { background: #f5f3ff; color: #7c3aed; border-color: transparent; }
+.role-auditor { background: #fff7ed; color: #c2410c; border-color: transparent; }
+.role-admin { background: var(--rw-navy); color: #fff; border-color: transparent; }
+
+.kyc-badge {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.15rem 0.55rem; border-radius: 999px; display: inline-block;
+}
+.kyc-not_submitted { background: var(--rw-page); color: var(--rw-muted); border: 1px solid var(--rw-border); }
+.kyc-pending { background: #fff8e1; color: #b45309; }
+.kyc-verified { background: var(--rw-green-tint); color: var(--rw-green-dark); }
+.kyc-rejected { background: var(--rw-danger-bg); color: var(--rw-danger); }
+
+.enabled-badge { font-size: 0.78rem; font-weight: 600; }
+.enabled-badge.enabled { color: var(--rw-green); }
+.enabled-badge.disabled { color: var(--rw-danger); }
+
+.toggle-btn {
+  padding: 0.35rem 0.75rem; border-radius: var(--rw-radius-sm);
+  font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 1px solid;
+}
+.disable-btn { border-color: var(--rw-danger); color: var(--rw-danger); background: #fff; }
+.disable-btn:hover { background: var(--rw-danger-bg); }
+.enable-btn { border-color: var(--rw-green); color: var(--rw-green); background: #fff; }
+.enable-btn:hover { background: var(--rw-green-tint); }

@@ -1,0 +1,58 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="rw-logo">
+        <span class="material-symbols-outlined logo-icon">bar_chart</span>
+        <span><span class="logo-retire">Retire</span><span class="logo-wise">Wise</span></span>
+      </span>
+      <p class="subtitle">Create your account</p>
+    </div>
+
+    <h2>Register</h2>
+
+    @if (errorMsg()) {
+      <div class="alert error">{{ errorMsg() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        <span>Full name</span>
+        <input type="text" formControlName="fullName" placeholder="Jane Doe" autocomplete="name" />
+        @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+          <small class="field-error">Full name is required.</small>
+        }
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="field-error">Enter a valid email.</small>
+        }
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="At least 6 characters" autocomplete="new-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="field-error">Password must be at least 6 characters.</small>
+        }
+      </label>
+
+      <label>
+        <span>Role</span>
+        <select formControlName="role">
+          @for (r of roles; track r.value) {
+            <option [value]="r.value">{{ r.label }}</option>
+          }
+        </select>
+      </label>
+
+      <button type="submit" class="btn-primary full" [disabled]="loading()">
+        {{ loading() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch">Already have an account? <a routerLink="/login">Sign in</a></p>
+  </div>
+</div>

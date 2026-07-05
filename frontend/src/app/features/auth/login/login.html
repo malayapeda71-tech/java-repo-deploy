@@ -1,0 +1,41 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="rw-logo">
+        <span class="material-symbols-outlined logo-icon">bar_chart</span>
+        <span><span class="logo-retire">Retire</span><span class="logo-wise">Wise</span></span>
+      </span>
+      <p class="subtitle">Strategic growth, securely managed</p>
+    </div>
+
+    <h2>Sign in</h2>
+
+    @if (errorMsg()) {
+      <div class="alert error">{{ errorMsg() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="field-error">Enter a valid email.</small>
+        }
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="field-error">Password is required.</small>
+        }
+      </label>
+
+      <button type="submit" class="btn-primary full" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="switch">New here? <a routerLink="/register">Create an account</a></p>
+  </div>
+</div>

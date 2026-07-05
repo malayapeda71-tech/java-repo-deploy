@@ -1,0 +1,118 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div class="page-icon"><span class="material-symbols-outlined">outbox</span></div>
+    <div>
+      <h2>Withdrawal Request</h2>
+      <p class="muted small">Raise a claim or track your existing withdrawal requests</p>
+    </div>
+    <button class="btn-primary" (click)="showForm.set(!showForm())">
+      <span class="material-symbols-outlined">{{ showForm() ? 'close' : 'add' }}</span>
+      {{ showForm() ? 'Cancel' : 'Raise Claim' }}
+    </button>
+  </div>
+
+  @if (success()) {
+    <div class="alert success"><span class="material-symbols-outlined">check_circle</span> {{ success() }}</div>
+  }
+  @if (error()) {
+    <div class="alert error"><span class="material-symbols-outlined">error</span> {{ error() }}</div>
+  }
+
+  <!-- Raise Claim Form -->
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="card form-card">
+      <h4 class="form-title"><span class="material-symbols-outlined">outbox</span> New Withdrawal Request</h4>
+
+      <div class="rules-box">
+        <div class="rule"><span class="material-symbols-outlined">lock_clock</span> Withdrawals blocked during the 12-month lock-in period</div>
+        <div class="rule"><span class="material-symbols-outlined">percent</span> Premature withdrawal (after lock-in, before maturity) incurs a <strong>2% penalty</strong></div>
+        <div class="rule"><span class="material-symbols-outlined">gavel</span> Trustee approval required — usually within 2–5 business days</div>
+      </div>
+
+      <div class="field-grid">
+        <label class="field full">
+          <span>Select Goal</span>
+          <select formControlName="goalId" (change)="onGoalChange($any($event.target).value)">
+            <option value="">Choose an active goal…</option>
+            @for (g of goals(); track g.id) {
+              <option [value]="g.id">{{ g.name }} — {{ formatInr(g.accruedValue) }} accrued</option>
+            }
+          </select>
+        </label>
+
+        @if (selectedGoal(); as g) {
+          <div class="goal-summary">
+            <div class="gs-item"><span>Invested</span><strong>{{ formatInr(g.principalInvested) }}</strong></div>
+            <div class="gs-item"><span>Accrued Value</span><strong class="green">{{ formatInr(g.accruedValue) }}</strong></div>
+            <div class="gs-item"><span>Maturity</span><strong>{{ g.maturityDate | date:'mediumDate' }}</strong></div>
+            <div class="gs-item"><span>Lock-in ends</span><strong>{{ g.startDate | date:'mediumDate' }}</strong></div>
+          </div>
+        }
+
+        <label class="field">
+          <span>Scope</span>
+          <select formControlName="scope" (change)="onScopeChange($any($event.target).value)">
+            <option value="PARTIAL">Partial</option>
+            <option value="FULL">Full (close goal)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Requested Amount (₹)</span>
+          <input type="number" formControlName="requestedAmount" min="1" />
+          @if (form.get('requestedAmount')?.invalid && form.get('requestedAmount')?.touched) {
+            <span class="field-error">Enter a valid amount</span>
+          }
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-ghost" (click)="showForm.set(false)">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="material-symbols-outlined spin">autorenew</span> Submitting… }
+          @else { <span class="material-symbols-outlined">send</span> Submit Request }
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Claim History -->
+  <div class="section-label">Claim History</div>
+
+  @if (loading()) {
+    <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+  } @else if (withdrawals().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"><span class="material-symbols-outlined">outbox</span></div>
+      <h4>No withdrawal requests yet</h4>
+    </div>
+  } @else {
+    <div class="wr-list">
+      @for (w of withdrawals(); track w.id) {
+        <div class="wr-row">
+          <div class="wr-left">
+            <span class="wr-goal">{{ w.goalName }}</span>
+            <span class="wr-scope">{{ w.scope }}</span>
+            @if (w.premature) {
+              <span class="wr-tag premature">Premature</span>
+            }
+          </div>
+          <div class="wr-middle">
+            <div class="wr-stat"><span>Requested</span><strong>{{ formatInr(w.requestedAmount) }}</strong></div>
+            @if (w.premature) {
+              <div class="wr-stat"><span>Penalty (2%)</span><strong class="red">-{{ formatInr(w.penalty) }}</strong></div>
+              <div class="wr-stat"><span>Net Payout</span><strong class="green">{{ formatInr(w.requestedAmount - w.penalty) }}</strong></div>
+            }
+          </div>
+          <div class="wr-right">
+            <span class="status-badge" [class]="statusClass(w.status)">{{ w.status }}</span>
+            <span class="wr-date">{{ w.requestedAt | date:'dd MMM yyyy' }}</span>
+            @if (w.trusteeNote) {
+              <span class="wr-note">Note: {{ w.trusteeNote }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

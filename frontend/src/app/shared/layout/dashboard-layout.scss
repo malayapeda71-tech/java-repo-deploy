@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+/* Bell wrapper — positions the dropdown relative to the icon */
+.bell-wrap {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Dropdown panel */
+.bell-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  background: var(--rw-surface);
+  border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius);
+  box-shadow: 0 8px 24px rgba(15, 46, 77, 0.12);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.bell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--rw-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--rw-heading);
+}
+
+.bell-close {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--rw-muted);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.bell-close .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.bell-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1rem;
+  color: var(--rw-muted);
+  font-size: 0.88rem;
+}
+.bell-empty .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--rw-green);
+}
+
+.bell-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--rw-border);
+  text-decoration: none;
+  color: var(--rw-text);
+  transition: background 0.12s ease;
+}
+.bell-item:last-child {
+  border-bottom: none;
+}
+.bell-item:hover {
+  background: var(--rw-green-tint-2);
+  text-decoration: none;
+}
+
+.bell-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--rw-green-tint);
+  color: var(--rw-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bell-item-icon .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.bell-item-text {
+  flex: 1;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--rw-text);
+}
+
+.bell-item-arrow {
+  color: var(--rw-muted);
+  font-size: 18px;
+  flex-shrink: 0;
+}

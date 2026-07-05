@@ -1,0 +1,71 @@
+@if (loading()) {
+  <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span></div>
+} @else if (stats(); as s) {
+  <section class="admin-page">
+    <div class="stat-grid">
+      <div class="stat-card accent">
+        <div class="stat-icon green"><span class="material-symbols-outlined">group</span></div>
+        <div class="stat-body">
+          <span class="label">Total Members</span>
+          <span class="value">{{ s.totalUsers }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">track_changes</span></div>
+        <div class="stat-body">
+          <span class="label">Total Goals</span>
+          <span class="value">{{ s.totalGoals }}</span>
+        </div>
+      </div>
+      <div class="stat-card" [class.alert-card]="s.pendingKyc > 0">
+        <div class="stat-icon" [class.warn]="s.pendingKyc > 0">
+          <span class="material-symbols-outlined">verified_user</span>
+        </div>
+        <div class="stat-body">
+          <span class="label">Pending KYC</span>
+          <span class="value">{{ s.pendingKyc }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">gavel</span></div>
+        <div class="stat-body">
+          <span class="label">Trustees</span>
+          <span class="value">{{ s.totalTrustees }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">manage_accounts</span></div>
+        <div class="stat-body">
+          <span class="label">Asset Managers</span>
+          <span class="value">{{ s.totalAssetManagers }}</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><span class="material-symbols-outlined">fact_check</span></div>
+        <div class="stat-body">
+          <span class="label">Auditors</span>
+          <span class="value">{{ s.totalAuditors }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div class="quick-links">
+      <a routerLink="/app/admin/users" class="ql-card">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span>User &amp; Role Management</span>
+        <span class="material-symbols-outlined arrow">chevron_right</span>
+      </a>
+      <a routerLink="/app/admin/kyc" class="ql-card" [class.highlight]="s.pendingKyc > 0">
+        <span class="material-symbols-outlined">verified_user</span>
+        <div>
+          <span>KYC Approvals</span>
+          @if (s.pendingKyc > 0) {
+            <span class="badge">{{ s.pendingKyc }} pending</span>
+          }
+        </div>
+        <span class="material-symbols-outlined arrow">chevron_right</span>
+      </a>
+    </div>
+  </section>
+}

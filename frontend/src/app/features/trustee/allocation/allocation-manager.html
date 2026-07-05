@@ -1,0 +1,94 @@
+<section class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h2>Contribution &amp; Asset Allocation</h2>
+      <p class="muted small">Approve contributions and allocate capital to asset managers</p>
+    </div>
+  </div>
+
+  @if (success()) { <div class="alert success">{{ success() }}</div> }
+  @if (error()) { <div class="alert error">{{ error() }}</div> }
+
+  <!-- Pending Contributions -->
+  <div class="section-label">Pending Contributions ({{ pendingContribs().length }})</div>
+
+  @if (pendingContribs().length === 0) {
+    <div class="empty-card"><span class="material-symbols-outlined">check_circle</span> No pending contributions</div>
+  } @else {
+    <div class="contrib-list">
+      @for (c of pendingContribs(); track c.id) {
+        <div class="contrib-row">
+          <div class="contrib-info">
+            <span class="contrib-name">{{ c.goalName }}</span>
+            <span class="contrib-type">{{ c.contributionType }}</span>
+          </div>
+          <span class="contrib-amount">{{ formatInr(c.amount) }}</span>
+          @if (c.requiresApproval) {
+            <span class="big-deposit-tag">Big Deposit</span>
+          }
+          <div class="contrib-actions">
+            <button class="btn-approve" (click)="decideContrib(c.id, true)">
+              <span class="material-symbols-outlined">check</span> Approve
+            </button>
+            <button class="btn-reject" (click)="decideContrib(c.id, false)">
+              <span class="material-symbols-outlined">close</span> Reject
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Allocation Manager Form -->
+  <div class="section-label" style="margin-top:2rem">Allocate Capital</div>
+  <form [formGroup]="form" (ngSubmit)="allocate()" class="card form-card">
+    <div class="field-grid">
+      <label class="field">
+        <span>Asset Manager</span>
+        <select formControlName="assetManagerId">
+          <option [value]="0">Select asset manager…</option>
+          @for (m of assetManagers(); track m.id) {
+            <option [value]="m.id">{{ m.fullName }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Investment Category</span>
+        <select formControlName="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat.replace('_', ' ') }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Allocation Amount (₹)</span>
+        <input type="number" formControlName="amount" min="1" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        @if (saving()) { <span class="material-symbols-outlined spin">autorenew</span> Creating… }
+        @else { <span class="material-symbols-outlined">send</span> Allocate Capital }
+      </button>
+    </div>
+  </form>
+
+  <!-- Allocation History -->
+  <div class="section-label" style="margin-top:2rem">Allocation History</div>
+  <div class="alloc-list">
+    @for (a of allocations(); track a.id) {
+      <div class="alloc-row">
+        <div class="alloc-info">
+          <span class="alloc-manager">{{ a.assetManagerName }}</span>
+          <span class="alloc-cat">{{ a.category.replace('_', ' ') }}</span>
+        </div>
+        <span class="alloc-amount">{{ formatInr(a.amount) }}</span>
+        <span class="alloc-date">{{ a.createdAt | date:'dd MMM yyyy' }}</span>
+        <span class="status-badge" [class.active]="a.status === 'ACTIVE'">{{ a.status }}</span>
+      </div>
+    }
+    @if (allocations().length === 0) {
+      <div class="empty-card"><span class="material-symbols-outlined">history</span> No allocations yet</div>
+    }
+  </div>
+</section>

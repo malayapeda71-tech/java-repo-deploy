@@ -1,0 +1,80 @@
+@if (loading()) {
+  <div class="loading-state"><span class="material-symbols-outlined spin">autorenew</span> Loading…</div>
+} @else {
+  <section class="io-page">
+    <div class="page-header">
+      <h2>Investment Oversight</h2>
+      <p class="muted small">Capital deployment status and asset manager positions</p>
+    </div>
+
+    <!-- Summary strip -->
+    <div class="summary-strip">
+      <div class="ss-item">
+        <span class="ss-label">Total Allocated Capital</span>
+        <span class="ss-value">{{ formatInr(totalAllocated) }}</span>
+      </div>
+      <div class="ss-item">
+        <span class="ss-label">Active Mandates</span>
+        <span class="ss-value">{{ allocations().length }}</span>
+      </div>
+      <div class="ss-item">
+        <span class="ss-label">Asset Managers</span>
+        <span class="ss-value">{{ assetManagers().length }}</span>
+      </div>
+    </div>
+
+    <!-- Allocation table -->
+    <div class="section-label">Active Allocations</div>
+
+    @if (allocations().length === 0) {
+      <div class="empty-card">
+        <span class="material-symbols-outlined">info</span>
+        No allocations have been made yet. Use <strong>Contribution &amp; Allocation</strong> to deploy capital.
+      </div>
+    } @else {
+      <div class="alloc-table">
+        <div class="at-head">
+          <span>Asset Manager</span>
+          <span>Category</span>
+          <span>Amount</span>
+          <span>Status</span>
+          <span>Created</span>
+        </div>
+        @for (a of allocations(); track a.id) {
+          <div class="at-row">
+            <span class="manager-name">{{ a.assetManagerName }}</span>
+            <span class="cat-badge">{{ a.category.replace('_', ' ') }}</span>
+            <span class="amount">{{ formatInr(a.amount) }}</span>
+            <span class="status-badge" [class.active]="a.status === 'ACTIVE'">{{ a.status }}</span>
+            <span class="date">{{ formatDate(a.createdAt) }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Per-manager summary -->
+    @if (assetManagers().length > 0) {
+      <div class="section-label" style="margin-top:2rem">Asset Manager Summary</div>
+      <div class="manager-grid">
+        @for (m of assetManagers(); track m.id) {
+          <div class="manager-card">
+            <div class="mc-header">
+              <div class="mc-avatar">{{ m.name.charAt(0).toUpperCase() }}</div>
+              <div class="mc-name">{{ m.name }}</div>
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <span>Allocated</span>
+                <strong>{{ formatInr(m.allocated) }}</strong>
+              </div>
+              <div class="mc-stat">
+                <span>Mandates</span>
+                <strong>{{ m.mandates }}</strong>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}
